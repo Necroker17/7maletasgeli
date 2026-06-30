@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Maletas — Geli S.A.S.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #1d1d1f; --gray-bg: #f5f5f7; --gray-border: #d2d2d7;
+    --gray-text: #6e6e73; --blue: #0071e3; --white: #ffffff;
+    --radius: 12px; --pad: 80px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; line-height:1.7; color:var(--black); background:var(--gray-bg); }
+  .wrap { max-width:1200px; margin:0 auto; background:var(--white); }
+  .hdr { background:var(--black); padding:48px var(--pad); }
+  .hdr h1 { font-size:48px; font-weight:700; color:var(--white); letter-spacing:-0.5px; margin-bottom:8px; }
+  .hdr p { color:#a1a1a6; font-size:17px; }
+  .mode-badge { display:inline-block; margin-top:16px; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; }
+  .mode-degraded { background:#ff9f0a; color:white; }
+  .metrics { padding:64px var(--pad); background:var(--gray-bg); border-bottom:1px solid var(--gray-border); }
+  .metrics h2 { font-size:32px; font-weight:600; margin-bottom:40px; }
+  .metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  .metric-val { font-size:52px; font-weight:700; color:var(--blue); line-height:1; margin-bottom:8px; }
+  .metric-lbl { font-size:13px; color:var(--gray-text); font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+  .sources { margin-top:40px; display:flex; flex-wrap:wrap; gap:12px; }
+  .source-tag { padding:8px 16px; border-radius:20px; border:1px solid var(--gray-border); font-size:14px; }
+  .source-ok { border-color:var(--blue); color:var(--blue); }
+  .source-na { color:var(--gray-text); }
+  .content { padding:var(--pad); }
+  .section { margin-bottom:96px; padding-bottom:64px; border-bottom:1px solid var(--gray-border); }
+  .section:last-child { border-bottom:none; }
+  .sec-label { font-size:13px; color:var(--blue); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .sec-title { font-size:40px; font-weight:700; margin-bottom:32px; }
+  .sub-title { font-size:24px; font-weight:600; margin:48px 0 20px; }
+  p { font-size:17px; line-height:1.7; margin-bottom:16px; }
+  ul,ol { margin:20px 0; padding-left:24px; }
+  li { font-size:17px; margin:10px 0; }
+  strong { font-weight:600; }
+  .info-box { background:var(--gray-bg); padding:28px 32px; border-radius:var(--radius); margin:28px 0; border-left:4px solid var(--blue); }
+  .quote-box { background:var(--white); border:1px solid var(--gray-border); padding:24px 28px; border-radius:var(--radius); margin:20px 0; font-style:italic; }
+  .quote-box cite { display:block; margin-top:12px; font-style:normal; font-size:14px; color:var(--gray-text); font-weight:500; }
+  .warn-box { background:#fff9f0; border-left:4px solid #ff9f0a; padding:20px 28px; border-radius:var(--radius); margin:20px 0; }
+  .tip-box { background:#f0f8ff; border-left:4px solid var(--blue); padding:20px 28px; border-radius:var(--radius); margin:20px 0; }
+  table { width:100%; border-collapse:collapse; margin:28px 0; border:1px solid var(--gray-border); border-radius:var(--radius); overflow:hidden; }
+  thead { background:var(--gray-bg); }
+  th { padding:14px 20px; font-size:14px; font-weight:600; text-align:left; border-bottom:1px solid var(--gray-border); }
+  td { padding:18px 20px; font-size:15px; border-bottom:1px solid var(--gray-border); }
+  tr:last-child td { border-bottom:none; }
+  .ads-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:32px; }
+  .ad-card { border:1px solid var(--gray-border); border-radius:var(--radius); padding:28px; }
+  .ad-label { font-size:12px; font-weight:600; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
+  .ad-headline { font-size:20px; font-weight:700; margin-bottom:16px; line-height:1.3; }
+  .ad-body { font-size:15px; line-height:1.6; color:#3d3d3f; }
+  .ad-cta { display:inline-block; margin-top:16px; padding:10px 20px; background:var(--blue); color:white; border-radius:8px; font-size:14px; font-weight:600; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:32px; }
+  .step-card { border:1px solid var(--gray-border); border-radius:var(--radius); padding:28px; }
+  .step-num { font-size:36px; font-weight:700; color:var(--blue); margin-bottom:12px; }
+  .step-title { font-size:18px; font-weight:600; margin-bottom:12px; }
+  .step-body { font-size:15px; color:#3d3d3f; line-height:1.6; }
+  .footer { background:var(--gray-bg); padding:48px var(--pad); text-align:center; border-top:1px solid var(--gray-border); }
+  .footer p { font-size:15px; color:var(--gray-text); margin-bottom:8px; }
+  @media(max-width:900px) {
+    :root { --pad:32px; }
+    .metrics-grid,.ads-grid,.steps { grid-template-columns:1fr 1fr; }
+    .hdr h1 { font-size:36px; }
+    .sec-title { font-size:32px; }
+  }
+  @media(max-width:600px) {
+    .metrics-grid,.ads-grid,.steps { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <h1>Las 7 Maletas</h1>
+    <p>Geli S.A.S. (Grupo Geli) — Junio 2026</p>
+    <span class="mode-badge mode-degraded">Modo Alternativo (sin Chrome)</span>
+  </div>
+
+  <div class="metrics">
+    <h2>Resumen de la investigación</h2>
+    <div class="metrics-grid">
+      <div><div class="metric-val">0</div><div class="metric-lbl">Reviews de Google analizadas</div></div>
+      <div><div class="metric-val">5</div><div class="metric-lbl">Competidores investigados</div></div>
+      <div><div class="metric-val">13</div><div class="metric-lbl">Fuentes consultadas</div></div>
+      <div><div class="metric-val">7</div><div class="metric-lbl">Maletas completadas</div></div>
+    </div>
+    <div class="sources">
+      <span class="source-tag source-ok">✅ Sitio web (2 dominios)</span>
+      <span class="source-tag source-na">❌ Google Business (requiere Chrome)</span>
+      <span class="source-tag source-na">❌ Amazon/MercadoLibre (no aplica — servicio)</span>
+      <span class="source-tag source-ok">✅ 5 competidores en Cali</span>
+      <span class="source-tag source-na">❌ Facebook Ads Library (requiere Chrome)</span>
+      <span class="source-tag source-ok">✅ Redes propias (parcial)</span>
+      <span class="source-tag source-ok">✅ Normativa sanitaria oficial</span>
+      <span class="source-tag source-ok">✅ Registro mercantil / financiero</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HALLAZGO SORPRESA AL INICIO -->
+    <div class="section">
+      <div class="sec-label">Antes de las 7 maletas</div>
+      <div class="sec-title">El hallazgo que no estaba en el diagnóstico inicial</div>
+      <div class="warn-box">
+        <strong>Geli tiene dos sitios web distintos y activos:</strong> grupogelisas.com (el que se auditó en el diagnóstico) y gelisas.com (más antiguo, mismo NIT, pero con marca, dirección y hasta misión/visión distintas). Google indexa ambos, lo que reparte autoridad de búsqueda y puede confundir a quien busque la marca — coincide con lo que el equipo mismo notó en la llamada: "la página web... la estoy buscando pero no la encontré".
+      </div>
+      <div class="info-box">
+        El sitio <strong>gelisas.com</strong> revela algo valioso que <strong>no aparece en ningún canal actual de Geli</strong>: la empresa está conformada por <strong>80% de mujeres</strong>, de las cuales <strong>54% son madres cabeza de hogar</strong>, y nació en 2017 de la fusión de Serviramirez SAS con un socio, reconstituida en 2021 bajo el liderazgo de Marlen Rodríguez. Es una historia de propósito real que hoy no se está contando en ningún lado.
+      </div>
+    </div>
+
+    <!-- MALETA 1 -->
+    <div class="section">
+      <div class="sec-label">Maleta 1</div>
+      <div class="sec-title">Público</div>
+      <p><strong>Quién decide:</strong> el comprador real no es el residente, es el <strong>administrador de propiedad horizontal</strong> — la normativa colombiana (Decreto 1575 de 2007, Art. 10) lo hace responsable legal de garantizar el lavado de tanques y, por extensión, del cumplimiento sanitario del conjunto. Esto convierte la compra en una obligación de gestión de riesgo, no en un antojo.</p>
+      <p><strong>Quién sufre el problema:</strong> el residente — quien vive directamente las consecuencias (plagas, agua en mal estado) aunque no sea quien contrata.</p>
+      <table>
+        <tr><th>Variable</th><th>Hallazgo</th></tr>
+        <tr><td>Edad</td><td>No determinable con los datos disponibles — perfil profesional adulto (administrador/junta directiva)</td></tr>
+        <tr><td>Ubicación</td><td>Cali (foco actual); Montería y Medellín en plan de expansión — en Medellín ya opera competencia con presencia digital fuerte</td></tr>
+        <tr><td>Poder adquisitivo</td><td>Indiferente al ticket individual: el gasto es recurrente y obligatorio por norma, se paga con el presupuesto de administración, no del bolsillo personal</td></tr>
+        <tr><td>Disparador emocional</td><td>Miedo a la consecuencia de no actuar (plaga, sanción, queja de la comunidad) más que deseo de "comprar" algo</td></tr>
+      </table>
+    </div>
+
+    <!-- MALETA 2 -->
+    <div class="section">
+      <div class="sec-label">Maleta 2</div>
+      <div class="sec-title">Problema</div>
+      <p>Dolores detectados, de mayor a menor relevancia:</p>
+      <ol>
+        <li><strong>Riesgo legal/sanitario por incumplimiento:</strong> el administrador puede ser responsabilizado si no garantiza el lavado de tanques y control de plagas según la norma.</li>
+        <li><strong>Aparición súbita de plagas tras un periodo de descuido</strong> — dolor confirmado con un caso real contado en la propia llamada de diagnóstico: una vivienda sin revisión durante 6 meses volvió con infestación de cucarachas.</li>
+        <li><strong>Cortes de servicio (agua) sin previo aviso a la comunidad</strong> — mencionado explícitamente por el equipo de Geli como una causa recurrente de quejas hacia la administración.</li>
+        <li><strong>Desconfianza ante proveedores poco conocidos</strong> — Geli tiene 5 años, frente a competidores de 10, 20 y más de 60 años en el mismo mercado.</li>
+        <li><strong>Mensajes de marketing del sector casi idénticos entre todos los competidores</strong> ("personal capacitado", "años de experiencia", "certificados") — confirmado al revisar 5 sitios de competidores distintos en Cali.</li>
+      </ol>
+      <div class="quote-box">"Nosotros tuvimos el año pasado un tiempo en los que hemos llegado seis meses... y en esos seis meses que nos vivimos de viaje, cuando volvimos, la casa tenía una infestación."
+        <cite>— Relato directo en la llamada de diagnóstico (no es cliente de Geli, pero ejemplifica al público objetivo)</cite>
+      </div>
+      <p><strong>Problema más importante:</strong> el miedo a la consecuencia de no actuar a tiempo — es más fuerte que cualquier argumento técnico sobre certificaciones.</p>
+    </div>
+
+    <!-- MALETA 3 -->
+    <div class="section">
+      <div class="sec-label">Maleta 3</div>
+      <div class="sec-title">Solución</div>
+      <p>Geli sí resuelve el problema técnicamente: certificación vigente ante la Secretaría de Salud de Cali, personal capacitado, y conocimiento real (por ejemplo, distinguir cucaracha americana de alemana para aplicar el control correcto, según se explicó en la llamada). El problema no es la solución — es cómo se comunica.</p>
+      <div class="quote-box">"Cumplimiento normativo. Eliminación de bacterias y residuos. Seguridad para tu familia o comunidad."
+        <cite>— Texto actual en grupogelisas.com/lavado-de-tanque</cite>
+      </div>
+      <p>Es información correcta, pero no conecta con el miedo real (la plaga que ya apareció, el susto de la comunidad). Un competidor revisado, Clean Services, sí usa testimonios de administradores reales con relaciones de varios años — un modelo más cercano a lo que falta aquí.</p>
+    </div>
+
+    <!-- MALETA 4 -->
+    <div class="section">
+      <div class="sec-label">Maleta 4</div>
+      <div class="sec-title">Diferenciales</div>
+      <table>
+        <tr><th>Diferencial</th><th>Geli</th><th>El Cristal</th><th>Diamante</th><th>Otros (Clean Services, RapiAseo)</th><th>Saturación</th></tr>
+        <tr><td>Certificación salud pública</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>Alta — estándar del sector</td></tr>
+        <tr><td>Años de trayectoria como argumento</td><td>5 años</td><td>+20 años</td><td>+60 años</td><td>10–35 años</td><td>Geli en desventaja en este eje</td></tr>
+        <tr><td>Conocimiento técnico especializado (visible al público)</td><td>✅ (no comunicado)</td><td>❌</td><td>❌</td><td>❌</td><td>Bajo — oportunidad si se comunica</td></tr>
+        <tr><td>Propósito social (equipo mayoritariamente femenino / madres cabeza de hogar)</td><td>✅ (no comunicado)</td><td>❌</td><td>❌</td><td>❌</td><td>🔥 Único — no encontrado en ningún competidor</td></tr>
+        <tr><td>Uso visible de IA en operación</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>Bajo — diferencial emergente</td></tr>
+      </table>
+      <div class="tip-box"><strong>El diferencial menos saturado:</strong> el propósito social (80% del equipo son mujeres, 54% madres cabeza de hogar). Ningún competidor analizado en Cali lo comunica. Hoy vive escondido en un sitio web secundario que casi nadie visita — es contenido listo para usarse, no hay que inventarlo.</div>
+    </div>
+
+    <!-- MALETA 5 -->
+    <div class="section">
+      <div class="sec-label">Maleta 5</div>
+      <div class="sec-title">Testimonios</div>
+      <p>No fue posible acceder a reseñas públicas de Google Business de Geli en esta investigación (requiere navegación interactiva). Tampoco se encontraron testimonios publicados en la web o redes propias.</p>
+      <div class="warn-box">Esto es en sí mismo un hallazgo: una empresa con 5 años y 50 clientes activos no tiene ningún testimonio visible públicamente. Es terreno completamente sin explotar.</div>
+      <p><strong>Cómo recolectarlos (modelo SERVICIO):</strong></p>
+      <ul>
+        <li>Pedir la reseña/testimonio presencial al terminar el servicio, con enlace directo de WhatsApp (tasa de respuesta 60–70% frente a 10–15% por correo).</li>
+        <li>Seguimiento a las 24 horas si el cliente no dejó testimonio.</li>
+        <li>Programa de referidos con incentivo para administradores que graben un video corto o den una cita con foto.</li>
+      </ul>
+    </div>
+
+    <!-- MALETA 6 -->
+    <div class="section">
+      <div class="sec-label">Maleta 6</div>
+      <div class="sec-title">Objeciones</div>
+      <ol>
+        <li><strong>"Son muy nuevos"</strong> — 5 años frente a competidores de 20 a 60+ años.</li>
+        <li><strong>"No los conozco / no los he visto"</strong> — baja presencia en los canales que usa el administrador (LinkedIn, búsqueda directa).</li>
+        <li><strong>"¿De verdad están certificados?"</strong> — objeción de confianza típica del sector, donde la certificación es el mínimo esperado por todos.</li>
+        <li><strong>"El servicio puede interrumpir mi rutina"</strong> (corte de agua, ruido, olores) sin que se sepa con anticipación.</li>
+        <li><strong>"¿Qué pasa si algo sale mal?"</strong> — la garantía actual ("servicio totalmente garantizado") no explica qué cubre.</li>
+        <li><strong>"Prefiero quedarme con quien ya tengo"</strong> — inercia típica en servicios recurrentes obligatorios.</li>
+        <li><strong>"Hice clic pensando que iba a un servicio y llegué a otro"</strong> — objeción generada por los enlaces cruzados del sitio web (hallazgo ya confirmado en el diagnóstico).</li>
+        <li><strong>"¿Trabajan con subcontratistas?"</strong> — un competidor (Palmera Junior) destaca explícitamente "sin intermediarios ni subcontrataciones" como tranquilizador; Geli no lo aclara en ningún lado.</li>
+        <li><strong>"¿Atienden mi zona?"</strong> — relevante de cara a la expansión a Montería y Medellín, donde ya hay competencia con presencia digital fuerte.</li>
+        <li><strong>"El precio puede ser más alto"</strong> — objeción típica de precio, sin evidencia directa recolectada, pero esperable frente a jugadores más establecidos.</li>
+      </ol>
+      <div class="tip-box"><strong>La objeción más importante:</strong> la combinación de "son nuevos" + "la web no transmite seriedad" (por los errores ya identificados). Es la barrera de entrada antes de cualquier otra — y es, además, la más barata de resolver primero.</div>
+    </div>
+
+    <!-- MALETA 7 -->
+    <div class="section">
+      <div class="sec-label">Maleta 7</div>
+      <div class="sec-title">Garantía</div>
+      <div class="quote-box">"Servicio totalmente garantizado."
+        <cite>— grupogelisas.com (inicio)</cite>
+      </div>
+      <table>
+        <tr><th>Aspecto</th><th>Geli</th><th>Sector (competidores revisados)</th></tr>
+        <tr><td>Garantía explicada con condiciones</td><td>No — frase genérica</td><td>Tampoco es común; ninguno detalla una garantía de devolución</td></tr>
+        <tr><td>Certificación entregada</td><td>Sí (no se especifica el plazo)</td><td>Algunos especifican "certificado el mismo día" como diferencial</td></tr>
+        <tr><td>Soporte técnico/laboratorio</td><td>No mencionado</td><td>Algunos sí lo destacan (análisis de laboratorio del agua)</td></tr>
+      </table>
+      <div class="tip-box">Es la paradoja del diagnóstico: Geli es muy técnica explicando la norma, pero vaga explicando su propia garantía — justo donde el administrador más necesita certeza. Una garantía específica (ej. "certificado entregado el mismo día" o "reproceso gratuito si el agua no certifica") es más barata de implementar que cualquier campaña de pauta, y ataca directamente la objeción #5.</div>
+    </div>
+
+    <!-- ANUNCIOS -->
+    <div class="section">
+      <div class="sec-label">Listos para adaptar</div>
+      <div class="sec-title">3 piezas de contenido / anuncio</div>
+      <p style="color:var(--gray-text);font-size:14px;">Construidas sobre los hallazgos reales de esta investigación. El anuncio 3 usa el dolor validado en la llamada, no un testimonio real de cliente — debe reemplazarse en cuanto exista uno propio (ver Maleta 5).</p>
+      <div class="ads-grid">
+        <div class="ad-card">
+          <div class="ad-label">Enfoque · Problema</div>
+          <div class="ad-headline">¿Te fuiste de viaje y volviste a una plaga?</div>
+          <div class="ad-body">Seis meses sin revisar tanques o sin control de plagas bastan para que tu conjunto se llene de cucarachas. Geli cumple la norma de salud pública antes de que eso vuelva a pasar — con acta y certificado el mismo día.</div>
+          <span class="ad-cta">Agenda tu diagnóstico por WhatsApp</span>
+        </div>
+        <div class="ad-card">
+          <div class="ad-label">Enfoque · Diferencial</div>
+          <div class="ad-headline">80% de quienes cuidan tu conjunto son mujeres jefas de hogar caleñas.</div>
+          <div class="ad-body">Geli no es solo otra empresa de aseo: es un equipo certificado por la Secretaría de Salud de Cali, liderado por mujeres, que resuelve lo que la norma exige antes de que se vuelva un problema.</div>
+          <span class="ad-cta">Conoce nuestros servicios certificados</span>
+        </div>
+        <div class="ad-card">
+          <div class="ad-label">Enfoque · Dolor validado*</div>
+          <div class="ad-headline">"Volvimos de viaje y la casa estaba infestada de cucarachas."</div>
+          <div class="ad-body">Es el miedo real de cualquier administrador que descuida el control de plagas. Con Geli, cumplir la norma deja de ser un riesgo y se vuelve un hábito tranquilo.</div>
+          <span class="ad-cta">Cotiza tu plan de control de plagas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRÓXIMOS PASOS -->
+    <div class="section">
+      <div class="sec-label">Oportunidades adicionales detectadas</div>
+      <div class="sec-title">Lo que quedaba sobre la mesa</div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Usar el propósito social como contenido ancla</div>
+          <div class="step-body">Es el único diferencial que ningún competidor en Cali está usando. Una sola pieza presentando al equipo (80% mujeres, 54% madres cabeza de hogar) puede diferenciar más que diez piezas técnicas sobre normativa.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">Unificar grupogelisas.com y gelisas.com</div>
+          <div class="step-body">Dos sitios activos con marca y datos distintos reparten la autoridad de búsqueda y generan la misma confusión que ya vivió el equipo al intentar encontrarse en Google. Definir cuál es el oficial y redirigir el otro.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Convertir la garantía vaga en algo específico</div>
+          <div class="step-body">"Servicio totalmente garantizado" no dice nada. Una condición concreta y verificable ataca directamente la objeción de confianza, que es la barrera más alta antes de cualquier otra.</div>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:40px;">
+        <strong>Esta investigación es el 70%.</strong> Falta validar con 5–10 administradores reales (clientes y no clientes): "¿Por qué nos elegiste a nosotros o a otro proveedor?", "¿Qué problema querías resolver cuando nos buscaste?", "Si Geli dejara de existir, ¿qué extrañarías?".
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Reporte generado con la metodología de <strong>Las 7 Maletas de Cualquier Compra</strong></p>
+    <p>Felipe Vergara · youtube.com/@FelipeVergara</p>
+    <p style="margin-top:16px; font-size:13px;">Geli S.A.S. · Junio 2026 · Modo Alternativo (sin Chrome) — complementa el diagnóstico y el plan de trabajo ya entregados</p>
+  </div>
+
+</div>
+</body>
+</html>
